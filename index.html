@@ -456,6 +456,56 @@
             }
         }
 
+    
+        /* Activity photo lightbox */
+        .activity-photos a {
+            display: block;
+            min-width: 0;
+        }
+        .activity-photos img {
+            cursor: zoom-in;
+            transition: transform 0.2s ease;
+        }
+        .activity-photos a:hover img {
+            transform: scale(1.03);
+        }
+        .activity-lightbox {
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            max-width: 94vw;
+            max-height: 94vh;
+            overflow: visible;
+        }
+        .activity-lightbox::backdrop {
+            background: rgba(0, 0, 0, 0.88);
+        }
+        .activity-lightbox img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+        .activity-lightbox-close {
+            position: fixed;
+            top: 12px;
+            right: 20px;
+            color: white;
+            background: #222;
+            border: 0;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 32px;
+            cursor: pointer;
+            line-height: 1;
+        }
     </style>
 </head>
 
@@ -1388,26 +1438,24 @@ of Fujian Province, China under Grant 2026J008139)<br>
     <hr>
 
     <!-- Academic Talk 1 -->
-    <div class="publication-item">
-        <b>[2026/12] Academic Talk by Prof. Zitong Yu</b><br>
+    <div class="publication-item activity-item">
+        <div class="activity-info">
+            <b>[2026/12] Academic Talk by Prof. Zitong Yu</b><br>
 
-        Speaker: Prof. Zitong Yu, Great Bay University University<br>
-        Talk: <i>Subtle Visual Computing</i><br>
-        Venue: Fujian Normal University<br>
-        Role: Host &amp; Organizer<br>
+            Speaker: Prof. Zitong Yu, Great Bay University University<br>
+            Talk: <i>Subtle Visual Computing</i><br>
+            Venue: Fujian Normal University<br>
+            Role: Host &amp; Organizer<br>
+        </div>
+        <div class="activity-photos">
+            <a href="picture/activities/2026-12-05-FJN.jpg" class="activity-photo-link">
+                <img src="picture/activities/2026-12-05-FJN.jpg" alt="Academic Talk">
+            </a>
+            <a href="picture/activities/2026-12-05-FJN2.jpg" class="activity-photo-link">
+                <img src="picture/activities/2026-12-05-FJN2.jpg" alt="Group Photo">
+            </a>
+        </div>
     </div>
-
-       <!-- 右侧：两张活动照片 -->
-    <div class="activity-photos">
- 
-            <img src="picture/activities/2026-12-05-FJN.jpg" alt="Academic Talk"> 
- 
-            <img src="picture/activities/2026-12-05-FJN2.jpg" alt="Group Photo"> 
-
-    </div>
-
-    
-
 
     <h3>Academic Event Organization (学术活动组织)</h3>
     <hr>
@@ -1606,5 +1654,35 @@ of Fujian Province, China under Grant 2026J008139)<br>
 })();
 </script>
 
+<!-- Reusable activity photo lightbox -->
+<dialog id="activity-lightbox" class="activity-lightbox" aria-label="Enlarged activity photo">
+    <button type="button" class="activity-lightbox-close" aria-label="Close photo">&times;</button>
+    <img id="activity-lightbox-image" alt="">
+</dialog>
+<script>
+(function () {
+    var dialog = document.getElementById('activity-lightbox');
+    var image = document.getElementById('activity-lightbox-image');
+    var previousOverflow;
+    document.addEventListener('click', function (event) {
+        var link = event.target.closest('.activity-photos a');
+        if (!link || typeof dialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        previousOverflow = document.body.style.overflow;
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+    });
+    dialog.querySelector('button').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', function () {
+        document.body.style.overflow = previousOverflow || '';
+        image.removeAttribute('src');
+    });
+})();
+</script>
 </body>
 </html>
