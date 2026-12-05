@@ -228,11 +228,12 @@
             max-width: 100%;
         }
 
-        /* Academic Activities */
 
-.activity-item {
+       /* Academic Activities */
+
+.publication-item.activity-item {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 20px;
     margin-bottom: 25px;
@@ -246,44 +247,20 @@
 
 .activity-photos {
     display: flex;
-    flex: 0 0 46%;
+    flex-shrink: 0;
     gap: 10px;
-    align-items: center;
-}
-
-.activity-photos a {
-    flex: 1;
-    min-width: 0;
+    align-items: flex-start;
 }
 
 .activity-photos img {
     display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
+    width: 180px;
+    height: 135px;
     object-fit: cover;
     border-radius: 5px;
 }
-
-/* Mobile Responsive Layout */
-
-@media screen and (max-width: 768px) {
-
-    .activity-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .activity-info {
-        width: 100%;
-    }
-
-    .activity-photos {
-        flex: none;
-        width: 100%;
-    }
-}
-
+ 
+        
         
         /* =========================================
            6. Mobile Responsive Layout
@@ -391,6 +368,27 @@
                 overflow-wrap: anywhere;
             }
 
+            /*activity-item */
+ .publication-item.activity-item {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .activity-photos {
+        width: 100%;
+    }
+
+    .activity-photos a {
+        flex: 1;
+        min-width: 0;
+        max-width: 180px;
+    }
+
+    .activity-photos img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
             /* Publications */
 
             .publication-item {
