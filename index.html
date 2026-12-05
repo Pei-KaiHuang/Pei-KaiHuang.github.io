@@ -506,6 +506,25 @@
             cursor: pointer;
             line-height: 1;
         }
+    
+        /* Progressive activity photo loading */
+        #academic-activities .activity-photos img {
+            background: #e2e2e2;
+            opacity: 0;
+            aspect-ratio: 4 / 3;
+        }
+        #academic-activities .activity-photos a {
+            background: #e2e2e2;
+            border-radius: 5px;
+        }
+        #academic-activities .activity-photos img.is-loaded {
+            opacity: 1;
+            transition: opacity .35s ease, transform .2s ease;
+        }
+        #academic-activities .activity-photos img.is-error { opacity: 1; }
+        @media (prefers-reduced-motion: reduce) {
+            #academic-activities .activity-photos img { transition: none !important; }
+        }
     </style>
 </head>
 
@@ -1452,10 +1471,10 @@ of Fujian Province, China under Grant 2026J008139)<br>
         </div>
         <div class="activity-photos">
             <a href="picture/activities/2026-12-05-FJN.jpg" class="activity-photo-link">
-                <img src="picture/activities/2026-12-05-FJN.jpg" alt="Academic Talk">
+                <img data-src="picture/activities/2026-12-05-FJN.jpg" decoding="async" alt="Academic Talk">
             </a>
             <a href="picture/activities/2026-12-05-FJN2.jpg" class="activity-photo-link">
-                <img src="picture/activities/2026-12-05-FJN2.jpg" alt="Group Photo">
+                <img data-src="picture/activities/2026-12-05-FJN2.jpg" decoding="async" alt="Group Photo">
             </a>
         </div>
     </div>
@@ -1473,10 +1492,10 @@ of Fujian Province, China under Grant 2026J008139)<br>
         </div>
         <div class="activity-photos">
             <a href="picture/activities/2026-10-31-FJN-QiXian.jpg" class="activity-photo-link">
-                <img src="picture/activities/2026-10-31-FJN-QiXian.jpg" alt="Academic Talk">
+                <img data-src="picture/activities/2026-10-31-FJN-QiXian.jpg" decoding="async" alt="Academic Talk">
             </a>
             <a href="picture/activities/2026-10-31-XiaMen-QiXian.jpg" class="activity-photo-link">
-                <img src="picture/activities/2026-10-31-XiaMen-QiXian.jpg" alt="Group Photo">
+                <img data-src="picture/activities/2026-10-31-XiaMen-QiXian.jpg" decoding="async" alt="Group Photo">
             </a>
         </div>
     </div>
@@ -1498,10 +1517,10 @@ of Fujian Province, China under Grant 2026J008139)<br>
         </div>
          <div class="activity-photos">
             <a href="picture/activities/2026-10-31-FJN.jpg" class="activity-photo-link">
-                <img src="picture/activities/2026-10-31-FJN.jpg" alt="Academic Talk">
+                <img data-src="picture/activities/2026-10-31-FJN.jpg" decoding="async" alt="Academic Talk">
             </a> 
               <a href="picture/activities/2026-10-31-FJN-PengFei.jpg" class="activity-photo-link">
-                <img src="picture/activities/2026-10-31-FJN-PengFei.jpg" alt="Academic Talk">
+                <img data-src="picture/activities/2026-10-31-FJN-PengFei.jpg" decoding="async" alt="Academic Talk">
             </a> 
            </div>
     </div>
@@ -1609,6 +1628,41 @@ of Fujian Province, China under Grant 2026J008139)<br>
         '.tab-panel'
     );
 
+
+    /* Load activity photos only when the tab is open and near the viewport. */
+    var activityPanel = document.getElementById('academic-activities');
+    var activityImages = activityPanel.querySelectorAll('img[data-src]');
+    function loadActivityImage(img) {
+        if (!img.dataset.src) return;
+        var src = img.dataset.src;
+        delete img.dataset.src;
+        img.addEventListener('load', function () {
+            img.classList.add('is-loaded');
+        }, { once: true });
+        img.addEventListener('error', function () {
+            img.classList.add('is-error');
+        }, { once: true });
+        img.src = src;
+    }
+    var activityObserver = 'IntersectionObserver' in window ?
+        new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting && activityPanel.classList.contains('active')) {
+                    activityObserver.unobserve(entry.target);
+                    loadActivityImage(entry.target);
+                }
+            });
+        }, { rootMargin: '120px 0px' }) : null;
+    function updateActivityLoading(active) {
+        if (activityObserver) activityObserver.disconnect();
+        if (!active) return;
+        activityImages.forEach(function (img) {
+            if (!img.dataset.src) return;
+            if (activityObserver) activityObserver.observe(img);
+            else loadActivityImage(img);
+        });
+    }
+
     function showSection(id) {
 
         var targetPanel = document.getElementById(id);
@@ -1623,6 +1677,8 @@ of Fujian Province, China under Grant 2026J008139)<br>
                 panel.id === id
             );
         });
+
+        updateActivityLoading(id === 'academic-activities');
 
         tabs.forEach(function (tab) {
 
