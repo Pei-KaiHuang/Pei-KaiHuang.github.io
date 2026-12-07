@@ -525,7 +525,40 @@
         @media (prefers-reduced-motion: reduce) {
             #academic-activities .activity-photos img { transition: none !important; }
         }
-    </style>
+    
+/* Pastel academic theme — overrides legacy jemdoc styles */
+:root { --ink:#403b50; --muted:#716980; --purple:#70569d; --line:#e9e2f2; }
+body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color:var(--ink); font-size:15px; line-height:1.8; background:radial-gradient(ellipse at 0 0,#fce6ef 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#e0f4ed 0,transparent 38%),#f6f4fc; background-attachment:fixed; }
+#layout-content { max-width:1120px; padding:32px; background:transparent; border:0; }
+a { color:var(--purple); text-decoration:none; } a:hover { color:#a04c76; text-decoration:underline; } a:focus-visible,button:focus-visible { outline:3px solid #9975cf; outline-offset:3px; }
+#toptitle { border:0; margin:0; padding:26px 28px 0; background:#fff; border-radius:24px 24px 0 0; }
+#toptitle h1 { color:#51436e; font-size:clamp(1.65rem,4vw,2.5rem); letter-spacing:-.035em; border:0; margin:0; padding:0; }
+.welcome { color:#8667ac; font-size:.83rem; font-weight:650; letter-spacing:.035em; margin-bottom:5px; }
+.profile-container { background:#fff; margin:0 0 20px; padding:24px 28px; border-radius:0 0 24px 24px; box-shadow:0 12px 30px #6d518b0c; }
+.profile-photo { border-radius:22px; border:5px solid #f0e9fb; box-shadow:0 6px 18px #71599b20; }
+.profile-links { align-items:center; gap:8px; } .profile-links a { background:#f0eafa; padding:3px 12px; border-radius:99px; font-size:.85em; font-weight:600; }
+.visitor-counter { margin:0; }
+.research-tags { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 0; }
+.research-tags span { padding:4px 12px; border-radius:99px; background:#e1f4eb; color:#356b56; font-size:.82em; font-weight:600; }
+.research-tags span:nth-child(2) { background:#fbe5ed; color:#934766; } .research-tags span:nth-child(3) { background:#e5edff; color:#49669a; }
+.about-card,.tab-panel { background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px 28px; box-shadow:0 8px 26px #6d518b09; }
+h2,h3 { color:#66518d; border:0; line-height:1.4; } .about-card h2 { margin:0 0 14px; } .about-card p:last-child { margin-bottom:0; }
+.highlight { color:#98516f; } .venue { color:#a04469; font-weight:600; } .publication-note { color:#66518d; background:#f6f1fc; padding:12px; border-radius:12px; }
+.section-nav { border:0; gap:8px; padding:0; margin:24px 0 14px; }
+.section-nav a { background:#fff; border:1px solid var(--line); color:#66518d; border-radius:14px; padding:9px 13px; font-size:.88rem; transition:background .2s,transform .2s; }
+.section-nav a.active { background:#e6daf9; border-color:#d6c4f0; color:#503579; text-decoration:none; } .section-nav a:hover { background:#f0eafa; text-decoration:none; transform:translateY(-2px); }
+.tab-panel hr { border:0; border-top:1px solid var(--line); } .tab-panel > h3 { margin-top:20px; } .tab-panel > h3:first-child { margin-top:0; }
+.publication-item { border:1px solid #eee8f5; border-radius:14px; padding:15px 18px; margin-bottom:12px; background:#fdfcff; }
+#publications .publication-item > i:first-child { font-style:normal; font-weight:650; color:#51436e; }
+#publications .publication-item a { color:var(--purple) !important; }
+.news-entry { display:flex; align-items:baseline; gap:12px; padding:10px 0; border-bottom:1px dashed var(--line); } .news-entry:last-child { border:0; }
+.news-date { flex-shrink:0; background:#f0eafa; color:#66518d; border-radius:8px; padding:2px 8px; font-size:.8em; font-weight:650; } .news-entry:nth-of-type(3n+1) .news-date { background:#fbe5ed; color:#934766; } .news-entry:nth-of-type(3n+2) .news-date { background:#e1f4eb; color:#356b56; }
+.activity-photos { max-width:46%; } .activity-photos a { flex:1; min-width:0; } #academic-activities .activity-photos a { border-radius:12px; background:#eee8f7; overflow:hidden; } .activity-photos img { border-radius:12px; width:180px; max-width:100%; height:auto; aspect-ratio:4/3; }
+.site-footer { text-align:center; color:#77678d; font-size:.85em; padding:26px 0 8px; }
+@media(max-width:768px) { #layout-content { padding:14px; } #toptitle { padding:20px 18px 0; } .profile-container,.about-card,.tab-panel { padding:18px; } .profile-container { column-gap:12px; } .profile-photo { border-radius:16px; } .section-nav { gap:6px; } .section-nav a { padding:7px 10px; font-size:.8rem; } .publication-item { padding:12px; } .activity-photos { max-width:100%; } .news-entry { gap:8px; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+
+</style>
 </head>
 
 <body>
@@ -537,6 +570,7 @@
     ========================================= -->
 
     <div id="toptitle">
+        <div class="welcome">✦ Welcome to my academic homepage!</div>
         <h1>Pei-Kai Huang (黄培凯)</h1>
     </div>
 
@@ -586,6 +620,7 @@
             中国计算机学会青年计算机科技论坛(CCF YOCSEF) 福州分论坛学术委员<br> 
 
           
+            <div class="research-tags"><span>Face Anti-Spoofing</span><span>rPPG Estimation</span><span>Computer Vision</span></div>
             <div class="profile-links">
 
                 <a href="https://orcid.org/0000-0002-5198-5386">
@@ -622,7 +657,8 @@
          About Me
     ========================================= -->
 
-    <h2>About me</h2>
+    <div class="about-card">
+    <h2>🌱 About me</h2>
 
     <p>
        I am currently an Associate Professor at the College of Computer and Cyber Security, Fujian Normal University, China.
@@ -659,27 +695,28 @@
     </p>
 
 
+    </div>
     <!-- =========================================
          Navigation
     ========================================= -->
 
     <nav class="section-nav" aria-label="Homepage sections">
 
-        <a class="active" href="#news" data-section="news">News</a>
+        <a class="active" href="#news" data-section="news">🌷 News</a>
 
-        <a href="#publications" data-section="publications">Publications</a>
+        <a href="#publications" data-section="publications">📚 Publications</a>
 
-        <a href="#academic-service" data-section="academic-service">Academic Service</a>
+        <a href="#academic-service" data-section="academic-service">🎓 Academic Service</a>
 
-        <a href="#academic-activities" data-section="academic-activities">  Academic Activities </a>
+        <a href="#academic-activities" data-section="academic-activities">📸 Academic Activities</a>
 
-        <a href="#funding" data-section="funding">Funding</a>
+        <a href="#funding" data-section="funding">💡 Funding</a>
 
-        <a href="#teaching" data-section="teaching">Teaching</a>
+        <a href="#teaching" data-section="teaching">✏️ Teaching</a>
 
-        <a href="#honors" data-section="honors">Awards &amp; Honors</a>
+        <a href="#honors" data-section="honors">🏆 Awards &amp; Honors</a>
 
-        <a href="#fun-facts" data-section="fun-facts">Fun Facts</a>
+        <a href="#fun-facts" data-section="fun-facts">🍀 Fun Facts</a>
 
     </nav>
 
@@ -690,104 +727,104 @@
 
     <section id="news" class="tab-panel active">
 
-        <hr>
-        [2026/12] Hosted an invited talk by <span class="venue">Associate Prof. Zitong Yu (余梓彤)</span> from Great Bay University.<br>
-        [2026/10]  Served as the Executive Chair of the CCF YOCSEF Fuzhou Technology  <br>
-        [2026/10] Invited <span class="venue"> Prof. Fei Peng (彭飞)</span> from GuangZhou University to participate in the CCF YOCSEF Fuzhou Technology Forum.<br>
-         [2026/10] Hosted an invited talk by <span class="venue">Assistant Prof. QiXian Huang (黄启贤)</span> from NTUST.<br>
+        <h3>🌷 Latest News</h3>
+        <div class="news-entry"><span class="news-date">2026/12</span><span>Hosted an invited talk by <span class="venue">Associate Prof. Zitong Yu (余梓彤)</span> from Great Bay University.</span></div>
+        <div class="news-entry"><span class="news-date">2026/10</span><span>Served as the Executive Chair of the CCF YOCSEF Fuzhou Technology</span></div>
+        <div class="news-entry"><span class="news-date">2026/10</span><span>Invited <span class="venue"> Prof. Fei Peng (彭飞)</span> from GuangZhou University to participate in the CCF YOCSEF Fuzhou Technology Forum.</span></div>
+         <div class="news-entry"><span class="news-date">2026/10</span><span>Hosted an invited talk by <span class="venue">Assistant Prof. QiXian Huang (黄启贤)</span> from NTUST.</span></div>
         
-        [2026/10] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2026/10</span><span>One paper was accepted by
         <span class="venue">Scientific Data</span>
-        (二区, as the second author)<br>
+        (二区, as the second author)</span></div>
 
-        [2026/09] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2026/09</span><span>One paper was accepted by
         <span class="venue">IEEE Transactions on Information Forensics &amp; Security (TIFS)</span>
-        (一区Top, CCF A, as the co-author)<br>
+        (一区Top, CCF A, as the co-author)</span></div>
 
-        [2026/08] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2026/08</span><span>One paper was accepted by
         <span class="venue">BMVC</span> 2026
-        (CCF C, as the co-author)<br>
+        (CCF C, as the co-author)</span></div>
 
-        [2026/08] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2026/08</span><span>One paper was accepted by
         <span class="venue">Expert Systems with Applications (ESWA)</span>
-        (一区Top, as the first author)<br>
+        (一区Top, as the first author)</span></div>
 
-        [2026/07] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2026/07</span><span>One paper was accepted by
         <span class="venue">Pattern Recognition (PR)</span>
-        (一区Top, as the first author)<br>
+        (一区Top, as the first author)</span></div>
 
-        [2026/06] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2026/06</span><span>One paper was accepted by
         <span class="venue">ECCV</span> 2026
-        (CCF B, Tsinghua A, as the corresponding author)<br>
+        (CCF B, Tsinghua A, as the corresponding author)</span></div>
 
-        [2026/05] Two papers were accepted by
+        <div class="news-entry"><span class="news-date">2026/05</span><span>Two papers were accepted by
         <span class="venue">ICPR</span> 2026
-        (CCF C, as the corresponding author)<br>
+        (CCF C, as the corresponding author)</span></div>
 
-        [2026/04] One project was recommended for funding by the
-        Natural Science Foundation of Fujian Province, China (as PI).<br>
+        <div class="news-entry"><span class="news-date">2026/04</span><span>One project was recommended for funding by the
+        Natural Science Foundation of Fujian Province, China (as PI).</span></div>
 
-        [2026/02] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2026/02</span><span>One paper was accepted by
         <span class="venue">Scientific Data</span>
-        (二区, as the second author)<br>
+        (二区, as the second author)</span></div>
 
-        [2026/02] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2026/02</span><span>One paper was accepted by
         <span class="venue">Pattern Recognition (PR)</span>
-        (一区Top, as the first author)<br>
+        (一区Top, as the first author)</span></div>
 
-        [2026/01] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2026/01</span><span>One paper was accepted by
         <span class="venue">Expert Systems with Applications (ESWA)</span>
-        (一区Top, as the sole corresponding author)<br>
+        (一区Top, as the sole corresponding author)</span></div>
 
-        [2025/07] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2025/07</span><span>One paper was accepted by
         <span class="venue">Pattern Recognition (PR)</span>
-        (一区Top, as the first author)<br>
+        (一区Top, as the first author)</span></div>
 
-        [2025/04] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2025/04</span><span>One paper was accepted by
         <span class="venue">IEEE Transactions on Information Forensics &amp; Security (TIFS)</span>
-        (一区Top, CCF A, as the first author)<br>
+        (一区Top, CCF A, as the first author)</span></div>
 
-        [2025/01] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2025/01</span><span>One paper was accepted by
         <span class="venue">Information Sciences</span>
-        (CCF B, as the first author)<br>
+        (CCF B, as the first author)</span></div>
 
-        [2024/12] Offered a faculty position at Fujian Normal University<br>
+        <div class="news-entry"><span class="news-date">2024/12</span><span>Offered a faculty position at Fujian Normal University</span></div>
 
-        [2024/12] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2024/12</span><span>One paper was accepted by
         <span class="venue">APSIPA Transactions on Signal and Information Processing</span>
-        2024 (三区, as the first author)<br>
+        2024 (三区, as the first author)</span></div>
 
-        [2024/12] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2024/12</span><span>One paper was accepted by
         <span class="venue">AAAI</span> 2025
-        (CCF A, as the first author)<br>
+        (CCF A, as the first author)</span></div>
 
-        [2024/02] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2024/02</span><span>One paper was accepted by
         <span class="venue">CVPR</span> 2024
-        (CCF A, as the first author)<br>
+        (CCF A, as the first author)</span></div>
 
-        [2023/08] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2023/08</span><span>One paper was accepted by
         <span class="venue">BMVC</span> 2023
-        (CCF C, as the first author)<br>
+        (CCF C, as the first author)</span></div>
 
-        [2023/07] Two papers were accepted by
+        <div class="news-entry"><span class="news-date">2023/07</span><span>Two papers were accepted by
         <span class="venue">ICIP</span> 2023
-        (CCF C, as the first author)<br>
+        (CCF C, as the first author)</span></div>
 
-        [2023/03] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2023/03</span><span>One paper was accepted by
         <span class="venue">ICME</span> 2023
-        (CCF B, as the first author)<br>
+        (CCF B, as the first author)</span></div>
 
-        [2022/10] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2022/10</span><span>One paper was accepted by
         <span class="venue">BMVC</span> 2022
-        (CCF C, as the first author)<br>
+        (CCF C, as the first author)</span></div>
 
-        [2022/03] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2022/03</span><span>One paper was accepted by
         <span class="venue">ICME</span> 2022
-        (CCF B, as the first author)<br>
+        (CCF B, as the first author)</span></div>
 
-        [2021/07] One paper was accepted by
+        <div class="news-entry"><span class="news-date">2021/07</span><span>One paper was accepted by
         <span class="venue">ACPR</span> 2021
-        (EI, as the first author)<br>
+        (EI, as the first author)</span></div>
 
     </section>
 
@@ -1610,6 +1647,7 @@ of Fujian Province, China under Grant 2026J008139)<br>
 
     </section>
 
+<footer class="site-footer">✧ Keep curious, keep exploring. ✧</footer>
 </div>
 
 
