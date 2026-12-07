@@ -558,6 +558,25 @@ h2,h3 { color:#66518d; border:0; line-height:1.4; } .about-card h2 { margin:0 0 
 @media(max-width:768px) { #layout-content { padding:14px; } #toptitle { padding:20px 18px 0; } .profile-container,.about-card,.tab-panel { padding:18px; } .profile-container { column-gap:12px; } .profile-photo { border-radius:16px; } .section-nav { gap:6px; } .section-nav a { padding:7px 10px; font-size:.8rem; } .publication-item { padding:12px; } .activity-photos { max-width:100%; } .news-entry { gap:8px; } }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
 
+
+/* Consistent desktop thumbnail sizes for all academic activities */
+@media screen and (min-width: 769px) {
+    #academic-activities .activity-photos {
+        flex: 0 0 370px;
+        width: 370px;
+        max-width: none;
+    }
+    #academic-activities .activity-photos a {
+        flex: 0 0 180px;
+        width: 180px;
+    }
+    #academic-activities .activity-photos img {
+        width: 180px;
+        height: 135px;
+        object-fit: cover;
+    }
+}
+
 </style>
 </head>
 
@@ -1552,7 +1571,7 @@ of Fujian Province, China under Grant 2026J008139)
              <i>Where Is Digital Identity Authenticity  Verification Heading in the AI Era?</i><br>
             CCF YOCSEF福州 技术论坛： AI时代的数字身份真实性核验路在何方？<br> 
             Date: October 31, 2026.   Venue: Fuzhou, China, Fujian Normal University <br>
-           Role: <b>Executive Chair &amp; Organizer(论坛执行主席兼组织者)<br>
+           Role: <b>Executive Chair &amp; Organizer(论坛执行主席兼组织者)</b><br>
            News Report(新闻报道) :   <a href="https://m-fztvapp.zohi.tv/p/419320.html" style="color:#000000;"> 数字身份核验安全议题受关注 学界业界共探防护新路径</a>  
         </div>
          <div class="activity-photos">
